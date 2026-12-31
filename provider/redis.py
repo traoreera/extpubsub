@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import re
 from typing import AsyncGenerator, List, Optional
 
 from redis.asyncio import ConnectionPool, Redis
@@ -10,6 +11,8 @@ from .base import PubSubProvider
 from .section import RedisConfig
 
 logger = logging.getLogger(__name__)
+
+_CREDENTIALS_RE = re.compile(r"(://)[^/@\s]+@")
 
 _INBOX_KEY_PREFIX = "pubsub:inbox:"
 _INBOX_MAX_SIZE = 200
@@ -39,7 +42,8 @@ class RedisAdapter(PubSubProvider):
             )
             # Test connection
             await self.svc.ping()
-            logger.info(f"Connected to Redis at {self._conf.url}")
+            # Jamais le mot de passe de l'URL dans les journaux.
+            logger.info("Connected to Redis at %s", _CREDENTIALS_RE.sub(r"\1***@", self._conf.url))
         except RedisError as e:
             logger.error(f"Failed to connect to Redis: {e}")
             raise

@@ -35,7 +35,7 @@ Une extension Pub/Sub flexible et performante pour le framework **XCore**, offra
 Ajoutez les dépendances nécessaires à votre environnement XCore :
 
 ```bash
-pip install redis gmqtt pydantic
+pip install -r requirements.txt
 ```
 
 ---

@@ -1,5 +1,5 @@
 name: extpubsub
-version: "1.0.0"
+version: "1.0.1"
 entry_class: service:PubSubClient
 description: >
   Extension XCore de messagerie Pub/Sub multi-provider (Redis, MQTT/HiveMQ,
